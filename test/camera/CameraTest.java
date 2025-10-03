@@ -35,4 +35,16 @@ public class CameraTest {
         camera.powerOff();
     }
 
+    @Test
+    public void pressingTheShutterWhenPowerIsOffDoesNothing() {
+
+
+        context.checking(new Expectations() {{
+            exactly(1).of(sensor).powerDown();
+        }});
+
+        camera.powerOff();
+        camera.pressShutter();
+    }
+
 }
